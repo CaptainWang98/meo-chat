@@ -1,76 +1,63 @@
 <template>
-  <div>
-    <UPageHero
-      title="Nuxt Starter Template"
-      description="A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours."
-      :links="[{
-        label: 'Get started',
-        to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-        target: '_blank',
-        trailingIcon: 'i-lucide-arrow-right',
-        size: 'xl'
-      }, {
-        label: 'Use this template',
-        to: 'https://github.com/nuxt-ui-templates/starter',
-        target: '_blank',
-        icon: 'i-simple-icons-github',
-        size: 'xl',
-        color: 'neutral',
-        variant: 'subtle'
-      }]"
-    />
+  <UDashboardPanel id="home">
+    <template #header>
+      <UDashboardNavbar title="Home">
+        <template #leading>
+          <UDashboardSidebarCollapse />
+        </template>
+      </UDashboardNavbar>
+    </template>
 
-    <UPageSection
-      id="features"
-      title="Everything you need to build modern Nuxt apps"
-      description="Start with a solid foundation. This template includes all the essentials for building production-ready applications with Nuxt UI's powerful component system."
-      :features="[{
-        icon: 'i-lucide-rocket',
-        title: 'Production-ready from day one',
-        description: 'Pre-configured with TypeScript, ESLint, Tailwind CSS, and all the best practices. Focus on building features, not setting up tooling.'
-      }, {
-        icon: 'i-lucide-palette',
-        title: 'Beautiful by default',
-        description: 'Leveraging Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.'
-      }, {
-        icon: 'i-lucide-zap',
-        title: 'Lightning fast',
-        description: 'Optimized for performance with SSR/SSG support, automatic code splitting, and edge-ready deployment. Your users will love the speed.'
-      }, {
-        icon: 'i-lucide-blocks',
-        title: '100+ components included',
-        description: 'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.'
-      }, {
-        icon: 'i-lucide-code-2',
-        title: 'Developer experience first',
-        description: 'Auto-imports, hot module replacement, and TypeScript support. Write less boilerplate and ship more features.'
-      }, {
-        icon: 'i-lucide-shield-check',
-        title: 'Built for scale',
-        description: 'Enterprise-ready architecture with proper error handling, SEO optimization, and security best practices built-in.'
-      }]"
-    />
-
-    <UPageSection>
-      <UPageCTA
-        title="Ready to build your next Nuxt app?"
-        description="Join thousands of developers building with Nuxt and Nuxt UI. Get this template and start shipping today."
-        variant="subtle"
+    <template #body>
+      <UPageHero
+        title="🐱 Meo Chat"
+        description="An AI-powered interactive novel writing platform. Start your magic novel journey with customizable characters and immersive storytelling."
         :links="[{
-          label: 'Start building',
-          to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-          target: '_blank',
+          label: 'Get started',
+          to: '/characters',
           trailingIcon: 'i-lucide-arrow-right',
-          color: 'neutral'
+          size: 'xl'
         }, {
           label: 'View on GitHub',
           to: 'https://github.com/nuxt-ui-templates/starter',
           target: '_blank',
           icon: 'i-simple-icons-github',
+          size: 'xl',
           color: 'neutral',
-          variant: 'outline'
+          variant: 'subtle'
         }]"
       />
-    </UPageSection>
-  </div>
+
+      <UPageSection
+        id="features"
+        title="Build your own interactive novel"
+        description="Create engaging stories with AI-powered characters that remember context and evolve throughout your narrative."
+        :features="[{
+          icon: 'i-lucide-users',
+          title: 'Custom Characters',
+          description: 'Create and manage diverse characters with unique personalities, backgrounds, and dialogue styles.'
+        }, {
+          icon: 'i-lucide-message-circle',
+          title: 'AI-Powered Chat',
+          description: 'Engage in natural conversations with your characters powered by advanced AI technology.'
+        }, {
+          icon: 'i-lucide-book-open',
+          title: 'Story Management',
+          description: 'Organize your narratives with chapters, scenes, and branching storylines.'
+        }, {
+          icon: 'i-lucide-palette',
+          title: 'Beautiful Interface',
+          description: 'Enjoy a modern, responsive design with dark mode support and intuitive navigation.'
+        }, {
+          icon: 'i-lucide-zap',
+          title: 'Fast & Responsive',
+          description: 'Lightning-fast performance with server-side rendering and optimized loading.'
+        }, {
+          icon: 'i-lucide-shield-check',
+          title: 'Secure & Private',
+          description: 'Your stories and characters are safely stored with enterprise-grade security.'
+        }]"
+      />
+    </template>
+  </UDashboardPanel>
 </template>

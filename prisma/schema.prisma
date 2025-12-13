@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator zod {
+  provider                         = "zod-prisma-types"
+  output                           = "./generated/zod"
+  createInputTypes                 = true
+  createModelTypes                 = true
+  addInputTypeValidation           = true
+  addIncludeType                   = false
+  addSelectType                    = false
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CharacterSet {
+  id          String      @id @default(cuid())
+  name        String
+  description String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  characters  Character[] @relation("CharacterSetToCharacter")
+}
+
+model Character {
+  id             String        @id @default(cuid())
+  characterSetId String
+  name           String
+  description    String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  relationsAsA   Relation[]    @relation("characterA")
+  relationsAsB   Relation[]    @relation("characterB")
+  equipments     Equipment[]   @relation("CharacterToEquipment")
+  skills         Skill[]       @relation("CharacterToSkill")
+  characterSet   CharacterSet? @relation("CharacterSetToCharacter", fields: [characterSetId], references: [id], onDelete: Cascade)
+}
+
+model Equipment {
+  id          String      @id @default(cuid())
+  name        String
+  type        String
+  description String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  characters  Character[] @relation("CharacterToEquipment")
+}
+
+model Skill {
+  id          String      @id @default(cuid())
+  name        String
+  level       Int
+  description String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  characters  Character[] @relation("CharacterToSkill")
+}
+
+model Relation {
+  id           String    @id @default(cuid())
+  characterAId String
+  characterBId String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  description  String?
+  relationType String
+  characterA   Character @relation("characterA", fields: [characterAId], references: [id], onDelete: Cascade)
+  characterB   Character @relation("characterB", fields: [characterBId], references: [id], onDelete: Cascade)
+
+  @@unique([characterAId, characterBId])
+}

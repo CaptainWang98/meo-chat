@@ -5,7 +5,10 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/hints',
     '@nuxt/image',
-    '@nuxt/test-utils'
+    '@nuxt/test-utils',
+    '@pinia/nuxt',
+    '@prisma/nuxt',
+    '@pinia/colada-nuxt'
   ],
 
   devtools: {
@@ -18,6 +21,10 @@ export default defineNuxtConfig({
     '/': { prerender: true }
   },
 
+  experimental: {
+    typedPages: true
+  },
+
   compatibilityDate: '2025-01-15',
 
   eslint: {
@@ -27,5 +34,9 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
+  },
+
+  prisma: {
+    autoSetupPrisma: true
   }
 })
